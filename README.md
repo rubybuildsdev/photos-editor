@@ -16,6 +16,15 @@ Membuka file RAW kamera Canon (3088x2056):
 
 ![Membuka RAW](docs/screenshots/raw.png)
 
+## Unduh
+
+Versi siap pakai untuk Windows dan Linux tersedia di halaman [Releases](https://github.com/rubybuildsdev/photos-editor/releases/latest):
+
+- Windows: `photos-editor-v0.1.0-windows-x64.zip`, ekstrak lalu jalankan `photos-editor.exe`.
+- Linux (termasuk Arch): `photos-editor-v0.1.0-linux-x64.tar.gz`, ekstrak lalu jalankan `./photos-editor`. Di Arch pastikan `libheif` dan `wl-clipboard` terpasang (`sudo pacman -S libheif wl-clipboard`) agar HEIC dan clipboard Wayland berjalan.
+
+Ukuran binary-nya sekitar 17 MB. Dukungan HEIF/HEIC saat ini tersedia di Linux, sedangkan format lain (termasuk SVG dan RAW kamera) berjalan di kedua platform.
+
 ## Fitur
 
 - Membuka gambar lewat tombol Buka, paste dari clipboard (`Ctrl+V`), atau drag and drop file langsung ke jendela.
