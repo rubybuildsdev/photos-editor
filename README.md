@@ -32,7 +32,7 @@ Clipboard memakai `arboard` dengan fitur `wayland-data-control`, ditambah dukung
 ## Cara build dan jalankan
 
 ```bash
-git clone <url-repo-anda>
+git clone https://github.com/rubybuildsdev/photos-editor.git
 cd photos-editor
 cargo build --release
 cargo run --release
