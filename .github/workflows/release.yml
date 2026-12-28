@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install libheif
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libheif-dev pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        run: cargo build --release --locked
+      - name: Package
+        run: |
+          mkdir -p dist/photos-editor
+          cp target/release/photos-editor dist/photos-editor/
+          cp README.md LICENSE dist/photos-editor/
+          tar -czf "dist/photos-editor-${GITHUB_REF_NAME}-linux-x64.tar.gz" -C dist photos-editor
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: dist/*.tar.gz
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        run: cargo build --release --locked
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/photos-editor | Out-Null
+          Copy-Item target/release/photos-editor.exe dist/photos-editor/
+          Copy-Item README.md, LICENSE dist/photos-editor/
+          Compress-Archive -Path dist/photos-editor -DestinationPath "dist/photos-editor-$env:GITHUB_REF_NAME-windows-x64.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/*.zip
+
+  release:
+    needs: [build-linux, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
