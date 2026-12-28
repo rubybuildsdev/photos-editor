@@ -37,13 +37,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
       - name: Build
-        run: cargo build --release --locked
+        run: cargo build --release --locked --target x86_64-pc-windows-gnu
       - name: Package
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist/photos-editor | Out-Null
-          Copy-Item target/release/photos-editor.exe dist/photos-editor/
+          Copy-Item target/x86_64-pc-windows-gnu/release/photos-editor.exe dist/photos-editor/
           Copy-Item README.md, LICENSE dist/photos-editor/
           Compress-Archive -Path dist/photos-editor -DestinationPath "dist/photos-editor-$env:GITHUB_REF_NAME-windows-x64.zip"
       - uses: actions/upload-artifact@v4
