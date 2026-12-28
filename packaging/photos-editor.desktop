@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Photos Editor
+Comment=Editor foto ringan: crop, coret, salin
+Exec=/home/ruby/.local/bin/photos-editor %f
+Icon=photos-editor
+Terminal=false
+Categories=Graphics;2DGraphics;RasterGraphics;
+MimeType=image/png;image/jpeg;image/svg+xml;image/webp;image/bmp;image/gif;image/heic;image/heif;image/avif;image/x-canon-cr2;image/x-canon-crw;image/x-nikon-nef;image/x-sony-arw;image/x-adobe-dng;image/x-fuji-raf;image/x-olympus-orf;image/x-panasonic-rw2;
+StartupWMClass=photos-editor

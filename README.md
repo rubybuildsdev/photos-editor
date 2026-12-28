@@ -23,6 +23,16 @@ Versi siap pakai untuk Windows dan Linux tersedia di halaman [Releases](https://
 - Windows: `photos-editor-v0.1.0-windows-x64.zip`, ekstrak lalu jalankan `photos-editor.exe`.
 - Linux (termasuk Arch): `photos-editor-v0.1.0-linux-x64.tar.gz`, ekstrak lalu jalankan `./photos-editor`. Di Arch pastikan `libheif` dan `wl-clipboard` terpasang (`sudo pacman -S libheif wl-clipboard`) agar HEIC dan clipboard Wayland berjalan.
 
+Agar muncul di launcher dan bisa dipilih lewat "Open With" di file manager, pasang binary, berkas desktop, dan ikonnya ke folder pengguna:
+
+```bash
+mkdir -p ~/.local/bin ~/.local/share/applications ~/.local/share/icons/hicolor/scalable/apps
+install -m 755 photos-editor ~/.local/bin/photos-editor
+install -m 644 packaging/photos-editor.desktop ~/.local/share/applications/
+install -m 644 packaging/photos-editor.svg ~/.local/share/icons/hicolor/scalable/apps/
+update-desktop-database ~/.local/share/applications
+```
+
 Ukuran binary-nya sekitar 17 MB. Dukungan HEIF/HEIC saat ini tersedia di Linux, sedangkan format lain (termasuk SVG dan RAW kamera) berjalan di kedua platform.
 
 ## Fitur
