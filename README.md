@@ -5,6 +5,7 @@ Editor foto desktop ringan yang ditulis dengan Rust dan egui, dibuat mengikuti t
 ## Fitur
 
 - Membuka gambar lewat tombol Buka, paste dari clipboard (`Ctrl+V`), atau drag and drop file langsung ke jendela.
+- Format yang bisa dibuka: PNG, JPG, JPEG, SVG, WebP, BMP, GIF, HEIF/HEIC, AVIF, dan RAW kamera (DNG, CR2, CR3, NEF, ARW, RAF, ORF, RW2, dan sejenisnya). SVG dirender dengan resvg, HEIF/HEIC didecode dengan libheif, dan RAW dikembangkan dengan LibRaw.
 - Crop dengan 15 pilihan rasio aspek di panel kanan: bebas, asli, persegi, 9:16, 16:9, 4:5, 5:4, 3:4, 4:3, 2:3, 3:2, 7:5, 5:7, 21:9, dan 9:21.
 - Kotak crop bisa digeser dan diubah ukurannya lewat keempat sudut dengan rasio terkunci kecuali pada mode bebas.
 - Coret sederhana dengan pilihan pensil bebas, garis, panah, dan kotak, lengkap dengan pilihan warna dan ketebalan garis.
@@ -24,7 +25,7 @@ Editor foto desktop ringan yang ditulis dengan Rust dan egui, dibuat mengikuti t
 Di Linux (khususnya Arch Linux + Hyprland Wayland), pastikan paket berikut terpasang agar dialog file dan clipboard berjalan lancar:
 
 ```bash
-sudo pacman -S rust wl-clipboard xdg-desktop-portal xdg-desktop-portal-hyprland
+sudo pacman -S rust wl-clipboard xdg-desktop-portal xdg-desktop-portal-hyprland libheif
 ```
 
 Clipboard memakai `arboard` dengan fitur `wayland-data-control`, ditambah dukungan `wl-paste` dan `wl-copy` saat sesi Wayland aktif agar hasil salinan tetap bertahan di clipboard. Di Windows dan macOS, Cargo otomatis memakai backend bawaan OS tanpa dependensi Wayland.

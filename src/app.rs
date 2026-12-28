@@ -1,4 +1,4 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use egui::{
     Align, Color32, ColorImage, CornerRadius, CursorIcon, Frame, Key, Layout, Margin, Painter,
@@ -8,6 +8,7 @@ use egui::{
 use image::RgbaImage;
 
 use crate::clipboard::ClipboardManager;
+use crate::decode::{decode_bytes, decode_path, OPEN_EXTENSIONS};
 use crate::model::{AspectRatio, CropHandle, CropRect, DrawTool, EditorSnapshot, Stroke, ToolMode};
 use crate::render::{render_output, save_image_to_path};
 
@@ -51,9 +52,9 @@ pub struct PhotosEditorApp {
 }
 
 impl PhotosEditorApp {
-    pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
+    pub fn new(cc: &eframe::CreationContext<'_>, initial_path: Option<PathBuf>) -> Self {
         apply_dark_theme(&cc.egui_ctx);
-        Self {
+        let mut app = Self {
             source: None,
             texture: None,
             mode: ToolMode::Crop,
@@ -70,7 +71,11 @@ impl PhotosEditorApp {
             undo_stack: Vec::new(),
             clipboard: ClipboardManager::new(),
             status: String::new(),
+        };
+        if let Some(path) = initial_path {
+            app.load_from_path(&cc.egui_ctx, &path);
         }
+        app
     }
 
     fn load_rgba(&mut self, ctx: &egui::Context, img: RgbaImage, message: &str) {
@@ -89,7 +94,7 @@ impl PhotosEditorApp {
 
     fn open_file_dialog(&mut self, ctx: &egui::Context) {
         let file = rfd::FileDialog::new()
-            .add_filter("Gambar", &["png", "jpg", "jpeg", "webp", "bmp", "gif"])
+            .add_filter("Gambar", OPEN_EXTENSIONS)
             .pick_file();
         if let Some(path) = file {
             self.load_from_path(ctx, &path);
@@ -97,13 +102,13 @@ impl PhotosEditorApp {
     }
 
     fn load_from_path(&mut self, ctx: &egui::Context, path: &Path) {
-        match image::open(path) {
+        match decode_path(path) {
             Ok(img) => {
                 let name = path
                     .file_name()
                     .and_then(|n| n.to_str())
                     .unwrap_or("gambar");
-                self.load_rgba(ctx, img.to_rgba8(), &format!("Dibuka: {name}"));
+                self.load_rgba(ctx, img, &format!("Dibuka: {name}"));
             }
             Err(e) => {
                 self.status = format!("Gagal membuka gambar: {e}");
@@ -214,8 +219,8 @@ impl PhotosEditorApp {
             if let Some(path) = file.path {
                 self.load_from_path(ctx, &path);
             } else if let Some(bytes) = file.bytes {
-                match image::load_from_memory(&bytes) {
-                    Ok(img) => self.load_rgba(ctx, img.to_rgba8(), "Gambar dimuat"),
+                match decode_bytes(&bytes) {
+                    Ok(img) => self.load_rgba(ctx, img, "Gambar dimuat"),
                     Err(e) => self.status = format!("Gagal membaca file: {e}"),
                 }
             }

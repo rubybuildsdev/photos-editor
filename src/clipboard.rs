@@ -5,6 +5,7 @@ use std::process::{Command, Stdio};
 use arboard::{Clipboard, ImageData};
 use image::RgbaImage;
 
+use crate::decode::decode_bytes;
 use crate::render::encode_png;
 
 pub struct ClipboardManager {
@@ -92,7 +93,9 @@ fn paste_via_wl_paste() -> Result<RgbaImage, String> {
         "image/jpeg",
         "image/webp",
         "image/bmp",
-        "image/tiff",
+        "image/heic",
+        "image/heif",
+        "image/svg+xml",
     ];
     let mime = preferred
         .iter()
@@ -107,8 +110,7 @@ fn paste_via_wl_paste() -> Result<RgbaImage, String> {
     if !out.status.success() || out.stdout.is_empty() {
         return Err("wl-paste kosong".to_string());
     }
-    let decoded = image::load_from_memory(&out.stdout).map_err(|e| e.to_string())?;
-    Ok(decoded.to_rgba8())
+    decode_bytes(&out.stdout)
 }
 
 fn copy_via_wl_copy(img: &RgbaImage) -> Result<(), String> {

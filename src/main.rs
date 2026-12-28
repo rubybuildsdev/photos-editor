@@ -1,11 +1,13 @@
 mod app;
 mod clipboard;
+mod decode;
 mod model;
 mod render;
 
 use app::PhotosEditorApp;
 
 fn main() -> eframe::Result<()> {
+    let initial_path = std::env::args().nth(1).map(std::path::PathBuf::from);
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("Photos Editor")
@@ -19,6 +21,6 @@ fn main() -> eframe::Result<()> {
     eframe::run_native(
         "Photos Editor",
         options,
-        Box::new(|cc| Ok(Box::new(PhotosEditorApp::new(cc)))),
+        Box::new(move |cc| Ok(Box::new(PhotosEditorApp::new(cc, initial_path)))),
     )
 }
